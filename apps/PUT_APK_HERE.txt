@@ -1,0 +1,4 @@
+Download ApiDemos-debug.apk from:
+https://github.com/appium/android-apidemos/releases
+
+Save it in this folder with the exact name:  ApiDemos-debug.apk

@@ -1,0 +1,13 @@
+# Maven build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Large binary: download ApiDemos-debug.apk yourself (see apps/PUT_APK_HERE.txt)
+apps/*.apk
