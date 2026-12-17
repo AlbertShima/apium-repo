@@ -1,8 +1,20 @@
 {
+  // Official "Cucumber" extension (CucumberOpen.cucumber-official)
   "cucumber.features": [
     "src/test/resources/features/**/*.feature"
   ],
   "cucumber.glue": [
     "src/test/java/**/*.java"
-  ]
+  ],
+
+  // "Cucumber (Gherkin) Full Support" extension (alexkrechik.cucumberautocomplete)
+  "cucumberautocomplete.steps": [
+    "src/test/java/**/*.java"
+  ],
+  "cucumberautocomplete.syncfeatures": "src/test/resources/features/**/*.feature",
+  "cucumberautocomplete.strictGherkinCompletion": false,
+
+  "files.associations": {
+    "*.feature": "feature"
+  }
 }
