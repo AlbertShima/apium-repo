@@ -3,7 +3,8 @@ target/
 
 # IDE files
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
 *.iml
 
 # Logs
