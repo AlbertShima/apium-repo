@@ -4,10 +4,10 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Page Object: keeps all the "how do I find things on screen" code in one place,
@@ -35,14 +35,33 @@ public class ApiDemosPage {
         return isVisible("Views");
     }
 
+    /**
+     * Finds an element by its visible text.
+     * First looks on the current screen; only if it is not there, scrolls a list to find it.
+     * (UiScrollable alone fails on short screens that have nothing to scroll.)
+     */
+    private WebElement find(String text) {
+        By onScreen = AppiumBy.androidUIAutomator("new UiSelector().text(\"" + text + "\")");
+        return wait.until(d -> {
+            List<WebElement> found = d.findElements(onScreen);
+            if (!found.isEmpty()) {
+                return found.get(0);
+            }
+            try {
+                return d.findElement(itemWithText(text)); // scroll version
+            } catch (Exception e) {
+                return null; // not found yet: wait and try again
+            }
+        });
+    }
+
     public void tapOn(String text) {
-        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(itemWithText(text)));
-        element.click();
+        find(text).click();
     }
 
     public boolean isVisible(String text) {
         try {
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(itemWithText(text))).isDisplayed();
+            return find(text).isDisplayed();
         } catch (Exception e) {
             return false;
         }
